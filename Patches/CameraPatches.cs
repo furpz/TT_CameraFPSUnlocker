@@ -19,7 +19,7 @@ namespace TT_CameraFPSUnlocker.Patches
         {
             internal static bool Prefix()
             {
-                return ModSettings.ModActive.Value;
+                return !ModSettings.ModActive.Value;
             }
         }
 
