@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
@@ -9,8 +7,8 @@ namespace TT_CameraFPSUnlocker.Patches
 {
     internal static class CameraPatches
     {
-        private const float LOOKAHEAD_DEFAULT = 0.15f;
-        private const float DISTMULT_DEFAULT = 0.25f;
+        //private const float LOOKAHEAD_DEFAULT = 0.15f;
+        //private const float DISTMULT_DEFAULT = 0.25f;
 
         private static bool hasErrored = false;
 
@@ -21,7 +19,7 @@ namespace TT_CameraFPSUnlocker.Patches
         {
             internal static bool Prefix()
             {
-                return false;
+                return ModSettings.ModActive.Value;
             }
         }
 
@@ -43,6 +41,8 @@ namespace TT_CameraFPSUnlocker.Patches
 
             internal static void Postfix(TankCamera __instance)
             {
+                if (!ModSettings.ModActive.Value) return;
+
                 try
                 {
                     var traversedTankCam = Traverse.Create(__instance);
@@ -64,27 +64,11 @@ namespace TT_CameraFPSUnlocker.Patches
 
                         //i coudlnt be bothered to look into the math behind how these values are calculated so im just setting them directly each frame 
                         //because without changing it it makes the camera super sensitive to velocity
-                        traversedTankCam.Field("tankVelocityLookahead").SetValue(LOOKAHEAD_DEFAULT);
-                        traversedTankCam.Field("tankSpeedDistanceMultiplier").SetValue(DISTMULT_DEFAULT);
+
                         //traversedTankCam.Method("UpdatePlayerControlledCamera", playerTank2).GetValue();
 
-                        //if (float.TryParse(ModSettings.VelocityLookAhead.Value, out float lookaheadVal))
-                        //{
-                        //    traversedTankCam.Field("tankVelocityLookahead").SetValue(lookaheadVal);
-                        //}
-                        //else
-                        //{
-                        //    traversedTankCam.Field("tankVelocityLookahead").SetValue(LOOKAHEAD_DEFAULT);
-                        //}
-
-                        //if (float.TryParse(ModSettings.SpeedDistanceMultiplier.Value, out float distMultVal))
-                        //{
-                        //    traversedTankCam.Field("tankSpeedDistanceMultiplier").SetValue(distMultVal);
-                        //}
-                        //else
-                        //{
-                        //    traversedTankCam.Field("tankSpeedDistanceMultiplier").SetValue(DISTMULT_DEFAULT);
-                        //}
+                        traversedTankCam.Field("tankVelocityLookahead").SetValue(ModSettings.VelocityLookAhead.Value);
+                        traversedTankCam.Field("tankSpeedDistanceMultiplier").SetValue(ModSettings.SpeedDistanceMultiplier.Value);
 
                         playerCamMethod.Invoke(__instance, new object[] { playerTank2 });
                     }

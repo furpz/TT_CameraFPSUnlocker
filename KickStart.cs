@@ -11,8 +11,7 @@ namespace CameraFPSUnlocker
         private static Harmony s_Harmony;
         public static void Init()
         {
-            //ModSettings.Init();
-            //test2
+            ModSettings.Init();
             try
             {
                 s_Harmony = new Harmony("furpz.camerafpsunlocker");
