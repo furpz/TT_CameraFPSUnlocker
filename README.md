@@ -1,3 +1,4 @@
+# Smooth Camera
 ## WHAT IT DOES
 Makes the camera smooth at 60hz+ by actually matching the framerate the game is running at!
 
