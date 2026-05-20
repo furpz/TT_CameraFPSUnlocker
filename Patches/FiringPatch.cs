@@ -12,13 +12,21 @@ namespace TT_CameraFPSUnlocker.Patches
         [HarmonyPatch("Fire")]
         internal static class FiringOffsetPatch
         {
+            private const float offsetMultiplier = 1.0f; //could make this a setting
+
             internal static void Prefix(Projectile __instance, Tank shooter)
             {
                 if (!ModSettings.ModActive.Value || shooter == null || !shooter.IsPlayer || !ModSettings.FiringOffsetPatchActive.Value) return;
 
                 try
                 {
-                    __instance.transform.position += shooter.rbody.velocity * Time.fixedDeltaTime;
+                    Vector3 projectileDirection = __instance.transform.forward;
+                    float forwardComponent = Vector3.Dot(shooter.rbody.velocity, projectileDirection);
+
+                    if (forwardComponent > 0)
+                    {
+                        __instance.transform.position += projectileDirection * forwardComponent * Time.fixedDeltaTime;
+                    }
                 }
                 catch (Exception e)
                 {
