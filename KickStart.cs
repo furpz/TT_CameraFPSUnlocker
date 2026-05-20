@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Reflection;
 using HarmonyLib;
 using TT_CameraFPSUnlocker;
 using UnityEngine;
@@ -14,7 +13,7 @@ namespace CameraFPSUnlocker
             ModSettings.Init();
             try
             {
-                s_Harmony = new Harmony("furpz.camerafpsunlocker");
+                s_Harmony = new Harmony(CameraFPSUnlockerMod.MOD_ID);
                 s_Harmony.PatchAll();
             }
             catch (Exception ex)

@@ -72,6 +72,7 @@
     <Compile Include="KickStart.cs" />
     <Compile Include="ModSettings.cs" />
     <Compile Include="Patches\CameraPatches.cs" />
+    <Compile Include="Patches\FiringPatch.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

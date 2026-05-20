@@ -31,6 +31,7 @@ namespace TT_CameraFPSUnlocker.Patches
             private static MethodInfo gauntUpdateMethod;
             private static MethodInfo playerCamMethod;
 
+
             internal static void Prepare()
             {
                 //i did this so it wouldnt have to do the reflection every frame, idk if thats how it works tho
@@ -41,7 +42,16 @@ namespace TT_CameraFPSUnlocker.Patches
 
             internal static void Postfix(TankCamera __instance)
             {
-                if (!ModSettings.ModActive.Value) return;
+
+                if (!ModSettings.ModActive.Value) //reset the interpolation back to none so it doesn't look choppy at 60hz
+                {
+                    Tank playerTank2 = Singleton.playerTank;
+
+                    if (playerTank2 != null && playerTank2.rbody != null)
+                        playerTank2.rbody.interpolation = RigidbodyInterpolation.None;
+
+                    return;
+                }
 
                 try
                 {
@@ -54,12 +64,14 @@ namespace TT_CameraFPSUnlocker.Patches
                         gauntUpdateMethod.Invoke(__instance, null);
                         return;
                     }
+
                     Tank playerTank2 = Singleton.playerTank;
+
                     if (playerTank2 != null)
                     {
                         if (playerTank2.rbody != null)
                         {
-                            playerTank2.rbody.interpolation = RigidbodyInterpolation.Interpolate;
+                            playerTank2.rbody.interpolation = ModSettings.InterpolateTech.Value ? RigidbodyInterpolation.Interpolate : RigidbodyInterpolation.None;
                         }
 
                         //i coudlnt be bothered to look into the math behind how these values are calculated so im just setting them directly each frame 
@@ -77,7 +89,7 @@ namespace TT_CameraFPSUnlocker.Patches
                 {
                     if (!hasErrored) //idk how to handle this, im doing this so it doesnt inflate the log with errors since it runs each frame
                     {
-                        Debug.Log($"[cam fps unlocker errored]: {e} failed to update camera?");
+                        Debug.Log($"[{CameraFPSUnlockerMod.MOD_NAME}]: {e} failed to update camera?");
                         hasErrored = true;
                     }
                 }
