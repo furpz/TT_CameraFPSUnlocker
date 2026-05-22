@@ -24,7 +24,7 @@ namespace CameraFPSUnlocker
 
         public static void DeInit()
         {
-            s_Harmony?.PatchAll();
+            s_Harmony?.UnpatchAll();
         }
     }
 }
