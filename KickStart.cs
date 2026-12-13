@@ -1,6 +1,7 @@
 ﻿using System;
 using HarmonyLib;
 using TT_CameraFPSUnlocker;
+using TT_CameraFPSUnlocker.Patches;
 using UnityEngine;
 
 namespace CameraFPSUnlocker
@@ -18,13 +19,15 @@ namespace CameraFPSUnlocker
             }
             catch (Exception ex)
             {
-                Debug.Log("Harmony.PatchAll threw" + ex.Message);
+                Debug.LogError($"[{CameraFPSUnlockerMod.MOD_NAME}]: Harmony.PatchAll threw an exception.\n{ex}");
             }
         }
 
         public static void DeInit()
         {
+            CameraPatches.ResetInterpolation();
             s_Harmony?.UnpatchAll(CameraFPSUnlockerMod.MOD_ID);
+            s_Harmony = null;
         }
     }
 }
